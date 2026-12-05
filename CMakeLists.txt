@@ -30,7 +30,7 @@ include_directories(${PROJECT_SOURCE_DIR}/include)
 
 # Demo executable
 add_executable(demo
-    src/demo.cpp
+    src/simple_demo.cpp
 )
 
 # Verification test executable
@@ -41,6 +41,11 @@ add_executable(verification_test
 # Performance benchmark executable
 add_executable(performance_benchmark
     benchmarks/performance_benchmark.cpp
+)
+
+# Batch-timed cancel latency (see README "Benchmarks")
+add_executable(cancel_latency
+    benchmarks/cancel_latency.cpp
 )
 
 # Link pthread for Linux
@@ -55,7 +60,7 @@ enable_testing()
 add_test(NAME VerificationTests COMMAND verification_test)
 
 # Installation
-install(TARGETS demo verification_test performance_benchmark
+install(TARGETS demo verification_test performance_benchmark cancel_latency
     RUNTIME DESTINATION bin
 )
 
